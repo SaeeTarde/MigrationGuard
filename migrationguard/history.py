@@ -51,3 +51,14 @@ def rule_summary():
             GROUP BY f.rule_name
             ORDER BY total DESC
         """).fetchall()
+
+def recent_scans():
+    with closing(connect()) as conn:
+        return conn.execute("""
+            SELECT s.scanned_at, s.status, COUNT(f.id)
+            FROM scans s
+            LEFT JOIN findings f ON f.scan_id = s.id
+            GROUP BY s.id
+            ORDER BY s.id DESC
+            LIMIT 10
+        """).fetchall()
