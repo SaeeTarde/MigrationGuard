@@ -1,0 +1,26 @@
+name: MigrationGuard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -v
+      - run: docker build -t migrationguard .
+      - name: Check migrations
+        run: |
+          status=0
+          for file in migrations/*.sql; do
+            docker run --rm migrationguard check "$file" || status=1
+          done
+          exit $status
