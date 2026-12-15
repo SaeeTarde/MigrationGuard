@@ -1,14 +1,14 @@
 import argparse
 import sys
 
-from migrationguard.checker import find_issues
+from migrationguard.checker import check_sql
 from migrationguard.history import rule_summary, save_scan
-from migrationguard.parser import parse_file
+from migrationguard.parser import read_file
 
 def check(path):
-    issues = find_issues(parse_file(path))
+    issues = check_sql(read_file(path))
     for i in issues:
-        print(f"[{i['severity']}] statement {i['number']}: {i['message']}")
+        print(f"[{i['severity']}] {i['location']}: {i['message']}")
         print(f"    Fix: {i['suggestion']}")
     save_scan(path, [(i["rule"], i["severity"], i["statement"]) for i in issues])
     print(f"{len(issues)} issue(s) found")

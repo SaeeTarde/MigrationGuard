@@ -30,7 +30,7 @@ async function check() {
   $("summary").textContent = data.issues.length + " issue(s) found";
   for (const i of data.issues) {
     const li = document.createElement("li");
-    li.textContent = `[${i.severity}] statement ${i.number}: ${i.message} Fix: ${i.suggestion}`;
+    li.textContent = `[${i.severity}] ${i.location}: ${i.message} Fix: ${i.suggestion}`;
     $("issues").append(li);
   }
   loadHistory();
